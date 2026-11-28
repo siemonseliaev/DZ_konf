@@ -1,0 +1,7 @@
+@"
+.venv/
+__pycache__/
+*.pyc
+result.toml
+test.cfg
+"@ | Set-Content -Path .\.gitignore -Encoding UTF8
