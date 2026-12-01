@@ -1,5 +1,5 @@
 @"
-# Виртуальное окружение и кэш Python
+
 .venv/
 venv/
 __pycache__/
@@ -14,6 +14,5 @@ test.cfg
 result.toml
 out.toml
 
-# Настройки IDE
 .idea/
 "@ | Set-Content -Path .\.gitignore -Encoding UTF8
