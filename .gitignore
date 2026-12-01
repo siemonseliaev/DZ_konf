@@ -1,7 +1,19 @@
 @"
+# Виртуальное окружение и кэш Python
 .venv/
+venv/
 __pycache__/
-*.pyc
-result.toml
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+build/
+dist/
+
 test.cfg
+result.toml
+out.toml
+
+# Настройки IDE
+.idea/
 "@ | Set-Content -Path .\.gitignore -Encoding UTF8
