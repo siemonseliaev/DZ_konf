@@ -1,13 +1,18 @@
+"""Модульные тесты транслятора учебного конфигурационного языка в TOML."""
+
+import os
 import subprocess
 import sys
 import unittest
-from pathlib import Path
 
 from src.DZ import ConfigSyntaxError, translate
 
 
 class TestConfigTranslator(unittest.TestCase):
+    """Набор тестов для проверки синтаксиса, вычислений и CLI."""
+
     def test_comments_single_and_multiline(self) -> None:
+        """Проверяет однострочные и многострочные комментарии."""
         src = """
         ; Однострочный комментарий
         #[
@@ -20,6 +25,7 @@ class TestConfigTranslator(unittest.TestCase):
         self.assertIn("PORT = 8080", toml_out)
 
     def test_numbers_and_strings(self) -> None:
+        """Проверяет числа в научной нотации и строки q(...)."""
         src = """
         SCI = 1.5e2
         NEG_SCI = -2.0E-1
@@ -31,6 +37,7 @@ class TestConfigTranslator(unittest.TestCase):
         self.assertIn('GREETING = "Привет, мир!"', toml_out)
 
     def test_nested_structs_and_constants(self) -> None:
+        """Проверяет вложенные словари struct, var и вычисления в $...$."""
         src = """
         var BASE_PORT = 8000
         var OFFSET = 80
@@ -61,6 +68,7 @@ class TestConfigTranslator(unittest.TestCase):
         self.assertIn('TAG = "primary"', toml_out)
 
     def test_ord_function_variants(self) -> None:
+        """Проверяет работу функции ord() в постфиксных выражениях."""
         src = """
         var LETTER = q(Z)
         POSTFIX_ORD = $LETTER ord$
@@ -73,6 +81,7 @@ class TestConfigTranslator(unittest.TestCase):
         self.assertIn("SUM_ORD = 75", toml_out)
 
     def test_syntax_errors(self) -> None:
+        """Проверяет выброс ConfigSyntaxError при некорректном вводе."""
         invalid_inputs = [
             "bad_name = 1",
             "#[ незакрытый комментарий",
@@ -86,9 +95,13 @@ class TestConfigTranslator(unittest.TestCase):
                     translate(bad)
 
     def test_cli_stdin_stdout(self) -> None:
-        script_path = Path(__file__).with_name("DZ.py")
+        """Проверяет работу CLI через stdin и stdout на src/DZ.py."""
+        repo_root = os.path.abspath(
+            os.path.join(os.path.dirname(__file__), "..")
+        )
+        script_path = os.path.join(repo_root, "src", "DZ.py")
         proc = subprocess.run(
-            [sys.executable, str(script_path)],
+            [sys.executable, script_path],
             input="var X = 10\nRES = $X 5 +$\n",
             text=True,
             capture_output=True,
