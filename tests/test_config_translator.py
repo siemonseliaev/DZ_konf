@@ -3,7 +3,7 @@ import sys
 import unittest
 from pathlib import Path
 
-from DZ import ConfigSyntaxError, translate
+from src.DZ import ConfigSyntaxError, translate
 
 
 class TestConfigTranslator(unittest.TestCase):
